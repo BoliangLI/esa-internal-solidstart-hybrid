@@ -9,7 +9,7 @@
     "typecheck": "tsc --noEmit"
   },
   "dependencies": {
-    "@alicloud-esa/functions": "^0.1.0",
+    "@alicloud-esa/functions": "^0.1.1-beta.0",
     "@solidjs/meta": "^0.29.4",
     "@solidjs/router": "^0.16.0",
     "@solidjs/start": "^2.2.4",
