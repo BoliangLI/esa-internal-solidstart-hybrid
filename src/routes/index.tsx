@@ -26,8 +26,8 @@ const ROUTES = [
     modeZh: '按需刷新',
     badgeClass: 'bg-orange-50 text-orange-800 border-orange-200',
     directive: '@alicloud-esa/functions + /__esa_revalidate',
-    summary: '60s ISR page testing all SolidStart / Nitro 3 on-demand cache refresh methods.',
-    summaryZh: '60 秒 ISR 路由，集中测试 SolidStart / Nitro 3 全部按需刷新方式。',
+    summary: 'Refresh /revalidate by URL or Tag using the SDK or Webhook.',
+    summaryZh: '通过 SDK 或 Webhook，按 URL 或 Tag 刷新 /revalidate 页面。',
   },
   {
     path: '/ssr',
