@@ -1,3 +1,4 @@
+import { publicRpc } from '../publicRpc';
 import { createAsync, query } from '@solidjs/router';
 import { revalidateByPath, revalidateByTag } from '@alicloud-esa/functions';
 import { createSignal, Show } from 'solid-js';
@@ -8,13 +9,13 @@ import { useLocale } from '../locale';
 const DEMO_TAG = 'revalidate-demo';
 const DEMO_PATH = '/revalidate';
 
-const getRevalidateSnapshot = query(async () => {
+const getRevalidateSnapshot = query(publicRpc(async () => {
   'use server';
   return {
     generatedAt: new Date().toISOString(),
     generationId: crypto.randomUUID().slice(0, 8),
   };
-}, 'revalidate-snapshot');
+}), 'revalidate-snapshot');
 
 async function revalidateViaUseServer(mode: 'tag' | 'path') {
   'use server';
@@ -69,6 +70,7 @@ export default function RevalidatePage() {
     try {
       const res = await fetch(endpoint, {
         method: 'POST',
+        credentials: 'omit',
         headers: { 'Content-Type': 'application/json', ...extraHeaders },
         body: JSON.stringify(body),
       });
@@ -91,7 +93,7 @@ export default function RevalidatePage() {
     const label = `"use server" · ${mode === 'tag' ? `revalidateByTag('${DEMO_TAG}')` : `revalidateByPath('${DEMO_PATH}')`}`;
     const start = performance.now();
     try {
-      const payload = await revalidateViaUseServer(mode);
+      const payload = await publicRpc(revalidateViaUseServer)(mode);
       pushLog({ label, endpoint: 'ServerFn RPC', status: 200, ok: true, latencyMs: Math.round(performance.now() - start), payload });
       if (autoProbe()) window.dispatchEvent(new Event('esa-isr-probe'));
     } catch (err) {

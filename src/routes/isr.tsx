@@ -1,16 +1,17 @@
+import { publicRpc } from '../publicRpc';
 import { createAsync, query } from '@solidjs/router';
 import { Show } from 'solid-js';
 import { ElapsedClock } from '../components/ElapsedClock';
 import { IsrHeadersInspector } from '../components/IsrHeadersInspector';
 import { useLocale } from '../locale';
 
-const getIsrSnapshot = query(async () => {
+const getIsrSnapshot = query(publicRpc(async () => {
   'use server';
   return {
     generatedAt: new Date().toISOString(),
     generationId: crypto.randomUUID().slice(0, 8),
   };
-}, 'isr-snapshot');
+}), 'isr-snapshot');
 
 export default function IsrPage() {
   const { t } = useLocale();

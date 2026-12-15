@@ -11,6 +11,15 @@ interface NoteItem {
 
 const COOKIE_NAME = 'esa_solid_notes';
 
+// SSR and the framework's RPC endpoint both read notes.
+function noteCookies(notes: NoteItem[]) {
+  const value = encodeURIComponent(JSON.stringify(notes));
+  const maxAge = notes.length ? 86400 : 0;
+  return ['/actions', '/_server'].map(path =>
+    `${COOKIE_NAME}=${value}; Path=${path}; HttpOnly; SameSite=Lax; Max-Age=${maxAge}`
+  );
+}
+
 function parseNotes(cookieHeader: string | null | undefined): NoteItem[] {
   if (!cookieHeader) return [];
   const match = cookieHeader
@@ -42,20 +51,18 @@ async function appendNoteServer(text: string) {
     { id: crypto.randomUUID().slice(0, 6), text: clean, at: new Date().toISOString() },
     ...current,
   ].slice(0, 8);
-  event?.response.headers.append(
-    'Set-Cookie',
-    `${COOKIE_NAME}=${encodeURIComponent(JSON.stringify(next))}; Path=/; HttpOnly; SameSite=Lax; Max-Age=86400`
-  );
+  for (const cookie of noteCookies(next)) {
+    event?.response.headers.append('Set-Cookie', cookie);
+  }
   return next;
 }
 
 async function clearNotesServer() {
   'use server';
   const event = getRequestEvent();
-  event?.response.headers.append(
-    'Set-Cookie',
-    `${COOKIE_NAME}=; Path=/; HttpOnly; SameSite=Lax; Max-Age=0`
-  );
+  for (const cookie of noteCookies([])) {
+    event?.response.headers.append('Set-Cookie', cookie);
+  }
   return [] as NoteItem[];
 }
 
