@@ -4,5 +4,5 @@ export function publicRpc<Args extends unknown[], Result>(
     withOptions?: (options: RequestInit) => (...args: Args) => Promise<Result>;
   }
 ) {
-  return fn.withOptions?.({ credentials: 'omit' }) ?? fn;
+  return fn.withOptions?.({ credentials: 'same-origin' }) ?? fn;
 }
