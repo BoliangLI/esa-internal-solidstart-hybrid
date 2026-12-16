@@ -17,7 +17,7 @@ interface LocaleContextValue {
 }
 
 const LocaleContext = createContext<LocaleContextValue>({
-  locale: () => 'en',
+  locale: (): Locale => 'en',
   setLocale: () => {},
 });
 

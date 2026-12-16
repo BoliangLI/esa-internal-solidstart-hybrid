@@ -21,6 +21,8 @@ export default defineConfig({
             'Cache-Tag': 'revalidate-demo',
           },
         },
+        '/revalidate-shared': { isr: 60, headers: { 'Cache-Tag': 'revalidate-demo' } },
+        '/revalidate-control': { isr: 60, headers: { 'Cache-Tag': 'revalidate-control' } },
         '/api/**': {
           headers: {
             'x-esa-template': 'solidstart-hybrid',
